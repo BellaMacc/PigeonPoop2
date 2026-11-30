@@ -38622,8 +38622,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 710cc46490df013439d567871a9c35b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_Manager
-  scoreValue: {fileID: 1167457823}
   data: {fileID: 2925749740497407440}
+  scoreValue: {fileID: 1167457823}
   stomachLiquid: {fileID: 638086042}
   stomachCount: {fileID: 1374412578}
   liquidEmptyFill: 0
@@ -142340,7 +142340,7 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 5000
-  field of view: 80
+  field of view: 40
   orthographic: 0
   orthographic size: 10
   m_Depth: -1
@@ -142366,8 +142366,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2090577542}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.30063966, y: 0, z: 0, w: 0.95373785}
-  m_LocalPosition: {x: 0, y: 194.69, z: -2.37}
+  m_LocalRotation: {x: 0.692723, y: 0, z: 0, w: 0.72120374}
+  m_LocalPosition: {x: 0, y: 220.79, z: -4.800001}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -146303,6 +146303,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 515107477123630712, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a177b5a08e24d9c40ae57694621f7420, type: 2}
+    - target: {fileID: 515107477123630712, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a177b5a08e24d9c40ae57694621f7420, type: 2}
+    - target: {fileID: 880463525706416761, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a177b5a08e24d9c40ae57694621f7420, type: 2}
+    - target: {fileID: 2206658457735017447, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a177b5a08e24d9c40ae57694621f7420, type: 2}
+    - target: {fileID: 2206658457735017447, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a177b5a08e24d9c40ae57694621f7420, type: 2}
     - target: {fileID: 2614115210651107831, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
       propertyPath: playerCamera
       value: 
@@ -146347,6 +146367,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4303015382922949609, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a177b5a08e24d9c40ae57694621f7420, type: 2}
     - target: {fileID: 5228111317327109521, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
       propertyPath: OnCameraMove.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -146355,6 +146379,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: CharacterController
       objectReference: {fileID: 0}
+    - target: {fileID: 5563828773767231812, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a177b5a08e24d9c40ae57694621f7420, type: 2}
+    - target: {fileID: 5563828773767231812, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a177b5a08e24d9c40ae57694621f7420, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
