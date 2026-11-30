@@ -12,6 +12,11 @@ public class npcMovement : MonoBehaviour
     Material ogMat;
     public Material poopMat;
     public bool stop = false;
+
+    public RenderTexture texture;
+    public poopCamTexture poopCam;
+
+    public AudioSource sound;
  
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -208,9 +213,13 @@ public class npcMovement : MonoBehaviour
     {
         stop = true;
 
-        Debug.Log("Ive Been HIt!!");
+        Debug.Log("Ive Been Hit!!");
 
-        GetComponent<Renderer>().material = poopMat;
+        //GetComponent<Renderer>().material = poopMat;
+
+        poopCam.switchCam(texture);
+
+        sound.Play();
 
         Invoke("resetWalk", 3);
     }
