@@ -2,6 +2,7 @@ using NUnit.Framework.Constraints;
 using System.Collections;
 using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class npcMovement : MonoBehaviour
 {
@@ -12,7 +13,7 @@ public class npcMovement : MonoBehaviour
     Material ogMat;
     public Material poopMat;
     public bool stop = false;
-
+    public GameObject head;
     public RenderTexture texture;
     public poopCamTexture poopCam;
 
@@ -21,7 +22,7 @@ public class npcMovement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        ogMat = GetComponent<Renderer>().material;
+        ogMat = head.GetComponent<Renderer>().material;
     }
 
     // Update is called once per frame
@@ -76,11 +77,9 @@ public class npcMovement : MonoBehaviour
 
     void OnTriggerEnter(Collider intersection)
     {
-        Debug.Log("hit something");
         //if you get to a corner intersection
         if (intersection.CompareTag("corner"))
         {
-            Debug.Log("hit corner");
             transform.position = intersection.transform.position;
             //checks which way the road allows
             bool posX = intersection.gameObject.GetComponent<roadRestrictions>().posX;
@@ -112,6 +111,8 @@ public class npcMovement : MonoBehaviour
                             moveX = true;
                             movePos = true;
                             wrongWay = false;
+                            transform.eulerAngles = new Vector3(0f, 180f, 0f);
+
                         }
                         break;
                     //go negX
@@ -127,26 +128,13 @@ public class npcMovement : MonoBehaviour
                             moveX = true;
                             movePos = false;
                             wrongWay = false;
+                            transform.eulerAngles = new Vector3(0f, 0f, 0f);
                         }
+
                         break;
                     //go posZ
                     case 2:
                         if (posZ)
-                        {
-                            //dont turn around
-                            if (!moveX && !movePos)
-                            {
-                                break;
-                            }
-
-                            moveX = false;
-                            movePos = true;
-                            wrongWay = false;
-                        }
-                        break;
-                    //go negZ
-                    case 3:
-                        if (negZ)
                         {
                             //dont turn around
                             if (!moveX && movePos)
@@ -155,8 +143,25 @@ public class npcMovement : MonoBehaviour
                             }
 
                             moveX = false;
+                            movePos = true;
+                            wrongWay = false;
+                            transform.eulerAngles = new Vector3(0f, 90f, 0f);
+                        }
+                        break;
+                    //go negZ
+                    case 3:
+                        if (negZ)
+                        {
+                            //dont turn around
+                            if (!moveX && !movePos)
+                            {
+                                break;
+                            }
+
+                            moveX = false;
                             movePos = false;
                             wrongWay = false;
+                            transform.eulerAngles = new Vector3(0f, 270f, 0f);
                         }
                         break;
                     //ruh roh thats not right
@@ -168,7 +173,6 @@ public class npcMovement : MonoBehaviour
         if (intersection.tag == "sideRoad" || intersection.tag == "mainRoad")
         {
             newPos();
-            Debug.Log("hit wall");
         }
     }
 
@@ -199,12 +203,14 @@ public class npcMovement : MonoBehaviour
                 {
                     moveX = true;
                     movePos = false;
+                    transform.eulerAngles = new Vector3(0f, 0f, 0f);
                 }
                 //if on main road move positively along z
                 else
                 {
                     moveX = false;
                     movePos = true;
+                    transform.eulerAngles = new Vector3(0f, 90f, 0f);
                 }
             }
         }
@@ -215,7 +221,7 @@ public class npcMovement : MonoBehaviour
 
         Debug.Log("Ive Been Hit!!");
 
-        //GetComponent<Renderer>().material = poopMat;
+        head.GetComponent<Renderer>().material = poopMat;
 
         poopCam.switchCam(texture);
 
@@ -227,6 +233,6 @@ public class npcMovement : MonoBehaviour
     void resetWalk()
     {
         stop = false;
-        GetComponent<Renderer>().material = ogMat;
+        head.GetComponent<Renderer>().material = ogMat;
     }
 }
