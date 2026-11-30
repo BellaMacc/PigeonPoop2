@@ -9,9 +9,11 @@ public class CollisionDetectionScript : MonoBehaviour
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
         BasicFoodObject food = hit.collider.GetComponent<BasicFoodObject>();
+        
 
         if (food != null)
         {
+            SoundFXManager.PlaySound3D(SoundType.EAT, transform);
             Debug.Log("I found food");
             OnEat?.Invoke(food);
         }
