@@ -13,7 +13,6 @@ public class CollisionDetectionScript : MonoBehaviour
 
         if (food != null)
         {
-            SoundFXManager.PlaySound3D(SoundType.EAT, transform);
             Debug.Log("I found food");
             OnEat?.Invoke(food);
         }
