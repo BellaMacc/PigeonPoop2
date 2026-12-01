@@ -34380,6 +34380,17 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1584677053901627409, guid: 828c8f73625d0d14e9f98a400161409c, type: 3}
+--- !u!114 &452178814 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8544284777170171679, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+  m_PrefabInstance: {fileID: 5822949153871694712}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20f4b32dedb6dc24b8ea1ca400eaeff2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PoopingMechanic
 --- !u!1001 &453302879
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -147284,6 +147295,17 @@ CharacterController:
   m_CorrespondingSourceObject: {fileID: 2581960697423169291, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
   m_PrefabInstance: {fileID: 5822949153871694712}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3823748032534285762 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4970021350918229641, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+  m_PrefabInstance: {fileID: 5822949153871694712}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3db2cf88b614de468502742677e5542, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PigeonData
 --- !u!4 &4577418002486288004 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3412508568390625500, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
@@ -147362,6 +147384,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3823748032534285761}
     - target: {fileID: 5228111317327109521, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+      propertyPath: OnPoop.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 452178814}
+    - target: {fileID: 5228111317327109521, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+      propertyPath: OnPoop.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: HandlePoopPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 5228111317327109521, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
       propertyPath: OnCameraMove.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 6258440834233129149}
@@ -147372,7 +147402,7 @@ PrefabInstance:
     - target: {fileID: 8544284777170171679, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
       propertyPath: pigeonData
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 3823748032534285762}
     m_RemovedComponents:
     - {fileID: 0}
     m_RemovedGameObjects:
