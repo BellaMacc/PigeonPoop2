@@ -16,6 +16,8 @@ public class CameraManager : MonoBehaviour
     [Header("State")]
     [SerializeField] private PlayerStateManager stateManager;
 
+    private bool inputEnable = false;
+
 
     //Private Variables
     private CameraController activeCamera;
@@ -24,6 +26,7 @@ public class CameraManager : MonoBehaviour
         poopCameraCtrl.DisableCamera();
         flightCameraCtrl.DisableCamera();
         walkingCameraCtrl.DisableCamera();  
+        inputEnable = false;
     }
     private void Start()
     {
@@ -36,6 +39,11 @@ public class CameraManager : MonoBehaviour
     private void OnDisable()
     {
         stateManager.OnStateChanged -= HandleStateChange;
+    }
+
+    public void EnableInput(bool state)
+    {
+        inputEnable = state;
     }
 
     public void HandleStateChange(PlayerMovementState state)
@@ -102,7 +110,7 @@ public class CameraManager : MonoBehaviour
     public void HandleCameraMovement()
     {
        // Debug.Log("Camera Manager received input");
-
+       if (!inputEnable) {  return; }
         if (activeCamera == null)
         {
             Debug.LogWarning("No active camera!");

@@ -21,6 +21,8 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 movementInput;
     private float verticalVelocity;
 
+    private bool movementEnabled = false;
+
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
@@ -39,8 +41,18 @@ public class PlayerMovement : MonoBehaviour
         stateManager.OnStateChanged -= HandleStateChange;
     }
 
+    public void EnableMovement(bool state)
+    {
+        movementEnabled = state;
+    }
+
+    public bool MoveIsEnable()
+    {
+        return movementEnabled;
+    }
     private void FixedUpdate()
     {
+        if(!movementEnabled) { return; }
         float deltaTime = Time.deltaTime;
 
         CheckForLanding();
