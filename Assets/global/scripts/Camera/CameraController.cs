@@ -11,9 +11,7 @@ public abstract class CameraController : MonoBehaviour
         enabled = true;
 
         if (cinemachineCamera != null)
-        {
             cinemachineCamera.Priority = 10;
-        }
     }
 
     public virtual void DisableCamera()
@@ -21,9 +19,8 @@ public abstract class CameraController : MonoBehaviour
         enabled = false;
 
         if (cinemachineCamera != null)
-        {
             cinemachineCamera.Priority = 0;
-        }
     }
+
     public abstract void HandleCameraInput(Vector2 input);
 }

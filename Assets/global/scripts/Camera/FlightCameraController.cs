@@ -47,6 +47,33 @@ public class FlightCameraController : CameraController
         SetSpeedCamera(false);
     }
 
+    public override void EnableCamera()
+    {
+        enabled = true;
+
+        UpdateSpeedCamera();
+
+        // Restore whichever flight camera is appropriate.
+        SetSpeedCamera(isSpeedCameraActive);
+    }
+
+    public override void DisableCamera()
+    {
+        enabled = false;
+
+        // Disable BOTH flight cameras.
+        cinemachineCamera.Priority = 0;
+        speedFlightCamera.Priority = 0;
+    }
+
+    private void SetSpeedCamera(bool active)
+    {
+        isSpeedCameraActive = active;
+
+        cinemachineCamera.Priority = active ? 10 : 20;
+        speedFlightCamera.Priority = active ? 20 : 10;
+    }
+
     public override void HandleCameraInput(Vector2 input)
     {
         cameraInput = input;
@@ -92,6 +119,7 @@ public class FlightCameraController : CameraController
         }
     }
 
+    /*
     private void SetSpeedCamera(bool active)
     {
         isSpeedCameraActive = active;
@@ -99,7 +127,7 @@ public class FlightCameraController : CameraController
         cinemachineCamera.Priority = active ? 10 : 20;
         speedFlightCamera.Priority = active ? 20 : 10;
     }
-
+    */
     public void ResetPitch()
     {
         pitch = 0f;
