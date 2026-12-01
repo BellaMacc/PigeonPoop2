@@ -23,11 +23,13 @@ public class PigeonData : MonoBehaviour
     private void OnEnable()
     {
         collisionDetection.OnEat += HandleEating;
+        PoopRaycast.OnNpcHit += HandleEarnMoney;
     }
 
     private void OnDisable()
     {
         collisionDetection.OnEat -= HandleEating;
+        PoopRaycast.OnNpcHit -= HandleEarnMoney;
     }
 
     public void HandleEating(BasicFoodObject food)
@@ -67,9 +69,18 @@ public class PigeonData : MonoBehaviour
         return false;
     }
 
+    private void HandleEarnMoney()
+    {
+        float multiplier = this.gameObject.transform.position.y;
+
+        GiveMoney(multiplier * 0.5f + 10f);
+    }
+
     public void GiveMoney(float amt)
     {
         moneyTotal += amt;
+        moneyTotal = (float)System.Math.Round( moneyTotal, 2, System.MidpointRounding.AwayFromZero);
+
         MoneyChanged?.Invoke(moneyTotal);
     }
 

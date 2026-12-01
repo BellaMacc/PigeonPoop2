@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 public class PoopRaycast : MonoBehaviour
 {
@@ -8,7 +9,7 @@ public class PoopRaycast : MonoBehaviour
 
     [Header("SphereCast Settings")]
     [SerializeField] private float rayDistance = 100f;
-    [SerializeField] private float sphereRadius = 0.5f;
+    [SerializeField] private float sphereRadius = 1.5f;
     [SerializeField] private LayerMask hitLayers;
 
     [Header("NPC Detection")]
@@ -16,6 +17,8 @@ public class PoopRaycast : MonoBehaviour
 
     [Header("Debug Drawing")]
     [SerializeField] private float drawDuration = 1f;
+
+    public static event Action OnNpcHit;
 
     public bool CastDownward()
     {
@@ -75,12 +78,7 @@ public class PoopRaycast : MonoBehaviour
             if (npc != null)
                 npc.gotHit();
 
-            Debug.DrawRay(
-                origin,
-                direction * hit.distance,
-                Color.green,
-                drawDuration
-            );
+            OnNpcHit?.Invoke();
 
             return npc != null;
         }

@@ -15735,7 +15735,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::npcMovement
   moveX: 0
   movePos: 0
-  speed: 0.01
+  speed: 0.03
   moveDirection: 0
   poopMat: {fileID: 2100000, guid: 66e73988fc9f6634cb556b3e356ad22e, type: 2}
   stop: 0
@@ -26420,8 +26420,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::npcMovement
   moveX: 0
-  movePos: 1
-  speed: 0.01
+  movePos: 0
+  speed: 0.03
   moveDirection: 0
   poopMat: {fileID: 2100000, guid: 66e73988fc9f6634cb556b3e356ad22e, type: 2}
   stop: 0
@@ -35057,8 +35057,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::npcMovement
   moveX: 1
-  movePos: 1
-  speed: 0.01
+  movePos: 0
+  speed: 0.03
   moveDirection: 0
   poopMat: {fileID: 2100000, guid: 66e73988fc9f6634cb556b3e356ad22e, type: 2}
   stop: 0
@@ -36445,8 +36445,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::npcMovement
   moveX: 0
-  movePos: 1
-  speed: 0.01
+  movePos: 0
+  speed: 0.03
   moveDirection: 0
   poopMat: {fileID: 2100000, guid: 66e73988fc9f6634cb556b3e356ad22e, type: 2}
   stop: 0
@@ -40929,7 +40929,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 710cc46490df013439d567871a9c35b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_Manager
-  scoreValue: {fileID: 0}
+  scoreValue: {fileID: 1372028854}
   stomachLiquid: {fileID: 638086042}
   stomachCount: {fileID: 1374412578}
   liquidEmptyFill: 0
@@ -65696,7 +65696,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::npcMovement
   moveX: 0
   movePos: 0
-  speed: 0.01
+  speed: 0.03
   moveDirection: 0
   poopMat: {fileID: 2100000, guid: 66e73988fc9f6634cb556b3e356ad22e, type: 2}
   stop: 0
@@ -83423,7 +83423,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::npcMovement
   moveX: 1
   movePos: 0
-  speed: 0.01
+  speed: 0.03
   moveDirection: 0
   poopMat: {fileID: 2100000, guid: 66e73988fc9f6634cb556b3e356ad22e, type: 2}
   stop: 0
@@ -85303,8 +85303,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::npcMovement
   moveX: 1
-  movePos: 1
-  speed: 0.01
+  movePos: 0
+  speed: 0.03
   moveDirection: 0
   poopMat: {fileID: 2100000, guid: 66e73988fc9f6634cb556b3e356ad22e, type: 2}
   stop: 0
@@ -94938,8 +94938,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::npcMovement
   moveX: 0
-  movePos: 1
-  speed: 0.01
+  movePos: 0
+  speed: 0.03
   moveDirection: 0
   poopMat: {fileID: 2100000, guid: 66e73988fc9f6634cb556b3e356ad22e, type: 2}
   stop: 0
@@ -100203,7 +100203,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::npcMovement
   moveX: 0
   movePos: 0
-  speed: 0.01
+  speed: 0.03
   moveDirection: 0
   poopMat: {fileID: 2100000, guid: 66e73988fc9f6634cb556b3e356ad22e, type: 2}
   stop: 0
@@ -104452,8 +104452,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::npcMovement
   moveX: 0
-  movePos: 1
-  speed: 0.01
+  movePos: 0
+  speed: 0.03
   moveDirection: 0
   poopMat: {fileID: 2100000, guid: 66e73988fc9f6634cb556b3e356ad22e, type: 2}
   stop: 0
@@ -106183,8 +106183,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::npcMovement
   moveX: 1
-  movePos: 1
-  speed: 0.01
+  movePos: 0
+  speed: 0.03
   moveDirection: 0
   poopMat: {fileID: 2100000, guid: 66e73988fc9f6634cb556b3e356ad22e, type: 2}
   stop: 0
@@ -116193,8 +116193,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::npcMovement
   moveX: 1
-  movePos: 1
-  speed: 0.01
+  movePos: 0
+  speed: 0.03
   moveDirection: 0
   poopMat: {fileID: 2100000, guid: 66e73988fc9f6634cb556b3e356ad22e, type: 2}
   stop: 0
@@ -155741,9 +155741,17 @@ PrefabInstance:
       value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 2614115210651107831, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+      propertyPath: rayDistance
+      value: 650
+      objectReference: {fileID: 0}
+    - target: {fileID: 2614115210651107831, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
       propertyPath: playerCamera
       value: 
       objectReference: {fileID: 2090577545}
+    - target: {fileID: 2614115210651107831, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+      propertyPath: sphereRadius
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 2664195088007046269, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

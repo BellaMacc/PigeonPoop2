@@ -40,7 +40,7 @@ public class BoundaryDetector : MonoBehaviour
                 BoundaryType type = detectedObject.GetBoundaryType();
                 OnFoundBoundary?.Invoke(HitDistance, type);
 
-                Debug.Log($"Found target at {HitDistance:F2} units away.");
+               // Debug.Log($"Found target at {HitDistance:F2} units away.");
             }
         }
 
