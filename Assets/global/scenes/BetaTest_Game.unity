@@ -155792,6 +155792,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2676633794419896895, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+      propertyPath: paintColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2676633794419896895, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+      propertyPath: paintColor.g
+      value: 0.6308285
+      objectReference: {fileID: 0}
+    - target: {fileID: 2676633794419896895, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
+      propertyPath: paintColor.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2929438478318278310, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
       propertyPath: heightMax
       value: 650
