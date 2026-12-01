@@ -143377,8 +143377,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2090577542}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.692723, y: 0, z: 0, w: 0.72120374}
-  m_LocalPosition: {x: 0, y: 220.79, z: -4.800001}
+  m_LocalRotation: {x: 0.18910763, y: 0, z: 0, w: 0.98195636}
+  m_LocalPosition: {x: 0, y: 196.69, z: -10.37}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -147295,17 +147295,6 @@ CharacterController:
   m_CorrespondingSourceObject: {fileID: 2581960697423169291, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
   m_PrefabInstance: {fileID: 5822949153871694712}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &3823748032534285762 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4970021350918229641, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
-  m_PrefabInstance: {fileID: 5822949153871694712}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3db2cf88b614de468502742677e5542, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PigeonData
 --- !u!4 &4577418002486288004 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3412508568390625500, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
@@ -147402,7 +147391,7 @@ PrefabInstance:
     - target: {fileID: 8544284777170171679, guid: d9d366659c28346499656d0ff9390e7c, type: 3}
       propertyPath: pigeonData
       value: 
-      objectReference: {fileID: 3823748032534285762}
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 0}
     m_RemovedGameObjects:

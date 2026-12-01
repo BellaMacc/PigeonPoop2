@@ -59,7 +59,7 @@ public class FlightMovement : MonoBehaviour
     public void HandleFlap()
     {
         verticalVelocity += flapForce;
-        SoundFXManager.PlaySound3D(SoundType.FLAP, transform);
+        //SoundFXManager.PlaySound3D(SoundType.FLAP, transform);
     }
 
 
