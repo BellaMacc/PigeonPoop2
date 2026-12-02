@@ -48,6 +48,14 @@ public class PigeonData : MonoBehaviour
         {
             currentStomach += amount;
             StomachChanged?.Invoke(currentStomach, maxStomach);
+
+            try
+            {
+                SoundFXManager.PlaySound3D(SoundType.EAT, transform);
+            }
+            catch {
+                Debug.Log("Ccouldn't find sound manager");
+            }
             return true;
         }
 
