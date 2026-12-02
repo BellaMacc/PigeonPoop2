@@ -70,6 +70,6 @@ public class PauseMenu : MonoBehaviour
     void QuitToMenu()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(menuSceneName);
+        GlobalGameEvents.Instance.SceneSwitchSceneRequest(GameScenes.MainMenu, GameScenes.Game);
     }
 }
