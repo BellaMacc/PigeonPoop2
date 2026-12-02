@@ -76,6 +76,9 @@ public class CoreGameController : MonoBehaviour
             case GameScenes.GameExplain:
                 await sceneLoader.UnloadExplain();
                 break;
+            case GameScenes.Score:
+                await sceneLoader.UnloadScore();
+                break;
         }
 
         switch (newScene)
@@ -89,6 +92,9 @@ public class CoreGameController : MonoBehaviour
             case GameScenes.GameExplain:
                 await sceneLoader.LoadExplain();
                 break;
+            case GameScenes.Score:
+                await sceneLoader.LoadScore();
+                break;
         }
         loadingScreen.SetActive(false);
     }
@@ -100,5 +106,6 @@ public enum GameScenes
     MainMenu,
     GameExplain,
     Game,
+    Score,
     
 }

@@ -3,8 +3,11 @@ using TMPro;
 using UnityEngine;
 using System;
 
+
 public class GameTimer : MonoBehaviour
 {
+    [Header("References")]
+    [SerializeField] GameController gameController;
     [Header("Timer Settings")]
     [SerializeField] private float timerDuration = 300f;
     [SerializeField] private bool startOnAwake = false;
@@ -110,6 +113,6 @@ public class GameTimer : MonoBehaviour
 
     private void OnTimerEnd()
     {
-        Debug.Log("Timer Done!");
+        gameController.HandleEndGame();
     }
 }

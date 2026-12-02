@@ -6,6 +6,8 @@ public class GameController : MonoBehaviour
     [SerializeField] PlayerMovement playerMovement;
     [SerializeField] GameTimer gameTimer;
 
+    [SerializeField] PigeonData gameData;
+
     [SerializeField] private float deathDelay = 5f;
 
     private void OnEnable()
@@ -45,5 +47,16 @@ public class GameController : MonoBehaviour
 
         GlobalGameEvents.Instance.SceneSwitchSceneRequest(GameScenes.MainMenu, GameScenes.Game);
 
+    }
+
+    public async void HandleEndGame()
+    {
+        PauseGame();
+
+        float score = gameData.GetScore();
+        GlobalGameEvents.Instance.SaveFinalScore(score);
+        await Awaitable.WaitForSecondsAsync(1f);
+
+        GlobalGameEvents.Instance.SceneSwitchSceneRequest(GameScenes.Score, GameScenes.Game);
     }
 }

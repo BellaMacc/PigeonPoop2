@@ -90,6 +90,11 @@ public class PigeonData : MonoBehaviour
         MoneyChanged?.Invoke(moneyTotal);
     }
 
+    public float GetScore()
+    {
+        return moneyTotal;
+    }
+
     public bool CanEat()
     {
         return currentStomach < maxStomach;
