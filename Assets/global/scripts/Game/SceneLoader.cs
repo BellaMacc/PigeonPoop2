@@ -10,6 +10,7 @@ public class SceneLoader : MonoBehaviour
     [Header("Scene References")]
     [SerializeField] private string mainMenu;
     [SerializeField] private string gameScene;
+    [SerializeField] private string gameExplainScene;
 
     // -------------------------
     // SHORTCUTS
@@ -18,8 +19,12 @@ public class SceneLoader : MonoBehaviour
     public Task LoadMainMenu() => LoadScene(mainMenu, true);
     public Task LoadGame() => LoadScene(gameScene, true);
 
+    public Task LoadExplain() => LoadScene(gameExplainScene, true); 
+
     public Task UnloadMainMenu() => UnloadScene(mainMenu);
     public Task UnloadGame() => UnloadScene(gameScene);
+
+    public Task UnloadExplain() => UnloadScene(gameExplainScene);
 
     // -------------------------
     // LOAD SCENE

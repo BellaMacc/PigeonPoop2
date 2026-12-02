@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,15 +8,24 @@ public class CoreGameController : MonoBehaviour
     [SerializeField] SceneLoader sceneLoader;
     [SerializeField] GameObject loadingScreen;
 
-  
+    [SerializeField] bool initOnAwake = true;
     private void Awake()
     {
-        InitializeGame();
+        if (initOnAwake)
+        {
+            InitializeGame();
+        }
+        else
+        {
+            loadingScreen.SetActive(false);
+        }
+        
     }
 
     private void OnEnable()
     {
         GlobalGameEvents.RequestSceneChange += HandleSceneChange;
+        GlobalGameEvents.RequestSceneSwitch+= HandleSceneSwitch;
     }
 
     private void OnDisable()
@@ -36,14 +46,50 @@ public class CoreGameController : MonoBehaviour
         switch (scene)
         {
             case GameScenes.Game:
-                await sceneLoader.UnloadMainMenu();
+                await sceneLoader.UnloadExplain();
                 await sceneLoader.LoadGame();
                 break;
             case GameScenes.MainMenu:
                 await sceneLoader.LoadMainMenu();
                 break;
+            case GameScenes.GameExplain:
+                await sceneLoader.UnloadMainMenu();
+                await sceneLoader.LoadExplain();
+                break;
+
         }
 
+        loadingScreen.SetActive(false);
+    }
+
+    public async void HandleSceneSwitch(GameScenes newScene, GameScenes oldScene)
+    {
+        loadingScreen.SetActive(true);
+        switch (oldScene)
+        {
+            case GameScenes.Game:
+                await sceneLoader.UnloadGame();
+                break;
+            case GameScenes.MainMenu:
+                await sceneLoader.UnloadMainMenu();
+                break;
+            case GameScenes.GameExplain:
+                await sceneLoader.UnloadExplain();
+                break;
+        }
+
+        switch (newScene)
+        {
+            case GameScenes.Game:
+                await sceneLoader.LoadGame();
+                break;
+            case GameScenes.MainMenu:
+                await sceneLoader.LoadMainMenu();
+                break;
+            case GameScenes.GameExplain:
+                await sceneLoader.LoadExplain();
+                break;
+        }
         loadingScreen.SetActive(false);
     }
 

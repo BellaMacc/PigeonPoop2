@@ -56,7 +56,7 @@ public class GameStartSequence : MonoBehaviour
         }
         else
         {
-            countdownText.text = "Press A to Start";
+            countdownText.text = "Press A/SPACE to Start";
         }
     }
 

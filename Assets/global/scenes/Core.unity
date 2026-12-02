@@ -532,6 +532,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
   mainMenu: MainMenu
   gameScene: BetaTest_Game
+  gameExplainScene: GameInfo
 --- !u!1 &749677835
 GameObject:
   m_ObjectHideFlags: 0
@@ -542,6 +543,7 @@ GameObject:
   m_Component:
   - component: {fileID: 749677836}
   - component: {fileID: 749677837}
+  - component: {fileID: 749677838}
   m_Layer: 0
   m_Name: CoreGameMechs
   m_TagString: Untagged
@@ -580,6 +582,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CoreGameController
   sceneLoader: {fileID: 740915413}
   loadingScreen: {fileID: 1912312299}
+  initOnAwake: 0
+--- !u!114 &749677838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749677835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61a241d4a596c8b49afaf4dd6dee8cfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
 --- !u!1 &767573422
 GameObject:
   m_ObjectHideFlags: 0

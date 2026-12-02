@@ -6,6 +6,12 @@ public class GameController : MonoBehaviour
     [SerializeField] PlayerMovement playerMovement;
     [SerializeField] GameTimer gameTimer;
 
+    [SerializeField] private float deathDelay = 5f;
+
+    private void OnEnable()
+    {
+        GlobalGameEvents.OnDeathCall += HandleDeath;
+    }
     public void StartGame()
     {
         cameraManager.EnableInput(true);
@@ -26,12 +32,18 @@ public class GameController : MonoBehaviour
         playerMovement.EnableMovement(true);
         gameTimer.ResumeTimer();    
     }
-}
 
-public enum GameState
-{
-    menu,
-    pregame,
-    ingame,
-    postgame
+
+    private async void HandleDeath(BoundaryType type)
+    {
+        PauseGame();
+        // Wait X seconds
+        await Awaitable.WaitForSecondsAsync(deathDelay);
+
+        // Do something after the delay
+        Debug.Log("Death sequence finished!");
+
+        GlobalGameEvents.Instance.SceneSwitchSceneRequest(GameScenes.MainMenu, GameScenes.Game);
+
+    }
 }
