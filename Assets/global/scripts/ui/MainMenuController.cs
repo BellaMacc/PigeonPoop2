@@ -35,7 +35,7 @@ public class MainMenuController : MonoBehaviour
 
     void Play()
     {
-        SceneManager.LoadScene(gameSceneName);
+        GlobalGameEvents.Instance.SendSceneRequest(GameScenes.Game);
     }
 
     void OpenOptions(bool settingsTab, Button from)
