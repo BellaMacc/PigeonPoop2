@@ -145949,7 +145949,7 @@ MonoBehaviour:
   cameraManager: {fileID: 6258440834233129149}
   playerMovement: {fileID: 3823748032534285765}
   gameTimer: {fileID: 1966998986}
-  gameData: {fileID: 0}
+  gameData: {fileID: 3823748032534285763}
   deathDelay: 5
 --- !u!43 &1967332882
 Mesh:

@@ -533,7 +533,7 @@ MonoBehaviour:
   mainMenu: MainMenu
   gameScene: BetaTest_Game
   gameExplainScene: GameInfo
-  scoreScene: 
+  scoreScene: Scores
 --- !u!1 &749677835
 GameObject:
   m_ObjectHideFlags: 0
