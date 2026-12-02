@@ -5,7 +5,7 @@ public class PlayerStateManager : MonoBehaviour
 {
     public PlayerMovementState CurrentState { get; private set; } = PlayerMovementState.Walking;
 
-    public event Action<PlayerMovementState> OnStateChanged;
+    public static event Action<PlayerMovementState> OnStateChanged;
 
    
 

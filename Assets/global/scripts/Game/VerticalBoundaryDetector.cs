@@ -14,6 +14,9 @@ public class VerticalBoundaryDetector : MonoBehaviour
     [Header("Warning Settings")]
     [SerializeField] private float warningDistance = 10f;
 
+    private bool hasReachedMax;
+    private bool hasReachedMin;
+
     public static event Action<float, BoundaryType> OnHeightLimitDetected;
     public static event Action OnHeightLimitLost;
 
@@ -49,6 +52,35 @@ public class VerticalBoundaryDetector : MonoBehaviour
                 OnHeightLimitLost?.Invoke();
             }
         }
+        if (currentHeight >= heightMax && !hasReachedMax)
+        {
+            hasReachedMax = true;
+            OnReachedMaxHeight();
+        }
+        else if (currentHeight - 5 < heightMax)
+        {
+            hasReachedMax = false;
+        }
+
+        if (currentHeight <= heightMin + 5 && !hasReachedMin)
+        {
+            hasReachedMin = true;
+            OnReachedMinHeight();
+        }
+        else if (currentHeight > heightMin)
+        {
+            hasReachedMin = false;
+        }
     }
+    private void OnReachedMaxHeight()
+    {
+        GlobalGameEvents.Instance.AnnounceDeath(BoundaryType.Sky);
+    }
+
+    private void OnReachedMinHeight()
+    {
+        GlobalGameEvents.Instance.AnnounceDeath(BoundaryType.City);
+    }
+
 
 }

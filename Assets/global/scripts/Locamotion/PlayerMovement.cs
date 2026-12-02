@@ -33,12 +33,12 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnEnable()
     {
-        stateManager.OnStateChanged += HandleStateChange;
+        PlayerStateManager.OnStateChanged += HandleStateChange;
     }
 
     private void OnDisable()
     {
-        stateManager.OnStateChanged -= HandleStateChange;
+        PlayerStateManager.OnStateChanged -= HandleStateChange;
     }
 
     public void EnableMovement(bool state)
