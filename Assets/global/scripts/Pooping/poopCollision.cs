@@ -26,7 +26,8 @@ public class poopCollision : MonoBehaviour
                 //NPCReaction npc =
                 //other.GetComponentInParent<NPCReaction>();
 
-                other.GetComponent<npcMovement>().gotHit();
+                //other.GetComponent<npcMovement>().gotHit();
+                //Debug.Log("I hit an NPC - particles");
             }
             else
             {

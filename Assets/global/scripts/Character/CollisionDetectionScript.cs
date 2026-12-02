@@ -5,14 +5,23 @@ using UnityEngine;
 public class CollisionDetectionScript : MonoBehaviour
 {
 
-    public static event Action<BasicFoodObject> OnEat;
-    private void OnTriggerEnter(Collider other)
+    public event Action<BasicFoodObject> OnEat;
+    private void OnControllerColliderHit(ControllerColliderHit hit)
     {
-       if (other.GetComponent<BasicFoodObject>() != null)
+        
+        
+
+        if (hit.collider.GetComponent<BasicFoodObject>() != null)
         {
+            BasicFoodObject food = hit.collider.GetComponent<BasicFoodObject>();
             Debug.Log("I found food");
-            BasicFoodObject food = other.GetComponent<BasicFoodObject>();
             OnEat?.Invoke(food);
+        }
+
+        if(hit.collider.GetComponent<ColliderBoundary>() != null)
+        {
+            Debug.Log("I hit a boundart");
+            GlobalGameEvents.Instance.AnnounceDeath( hit.collider.GetComponent<ColliderBoundary>().GetBoundaryType() );
         }
     }
 }

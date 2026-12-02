@@ -1,23 +1,61 @@
+using System;
 using UnityEngine;
 
 public class PigeonData : MonoBehaviour
 {
     [Header("Global References")]
-    [SerializeField] UI_Manager uiManager;
-    [Header("Stomach Data")]
-    [SerializeField] int maxStomach = 10;
-    [SerializeField] int currentStomach = 0;
+    [SerializeField] CollisionDetectionScript collisionDetection;
 
+    [Header("Stomach Data")]
+    [SerializeField] public int maxStomach = 10;
+    [SerializeField] public int currentStomach = 0;
+    [Header("Money Data")]
+    [SerializeField] float moneyTotal = 0f;
+
+    
+
+    public static event Action<int, int> StomachChanged;
+    public static event Action<float> MoneyChanged;
     private void Start()
     {
-        uiManager.UpdatePoopBar(10, maxStomach);
+        StomachChanged?.Invoke(currentStomach, maxStomach);
+    }
+    private void OnEnable()
+    {
+        collisionDetection.OnEat += HandleEating;
+        PoopRaycast.OnNpcHit += HandleEarnMoney;
+    }
+
+    private void OnDisable()
+    {
+        collisionDetection.OnEat -= HandleEating;
+        PoopRaycast.OnNpcHit -= HandleEarnMoney;
+    }
+
+    public void HandleEating(BasicFoodObject food)
+    {
+        if (!CanEat()) { return; }
+
+        if (food == null) { return; }
+
+        EatFood(food.GetRefillValue());
+
+        food.Consume();
     }
     public bool EatFood(int amount)
     {
         if (amount + currentStomach <= maxStomach)
         {
             currentStomach += amount;
-            uiManager.UpdatePoopBar(currentStomach, maxStomach);
+            StomachChanged?.Invoke(currentStomach, maxStomach);
+
+            try
+            {
+                SoundFXManager.PlaySound3D(SoundType.EAT, transform);
+            }
+            catch {
+                Debug.Log("Ccouldn't find sound manager");
+            }
             return true;
         }
 
@@ -30,7 +68,7 @@ public class PigeonData : MonoBehaviour
         if (currentStomach - amount >= 0)
         {
             currentStomach -= amount;
-            uiManager.UpdatePoopBar(currentStomach, maxStomach);
+            StomachChanged?.Invoke(currentStomach, maxStomach);
             return true;
            
         }
@@ -38,6 +76,33 @@ public class PigeonData : MonoBehaviour
         //if you can't poop the food return false and take no action on stomach
         return false;
     }
+
+    private void HandleEarnMoney()
+    {
+        float multiplier = this.gameObject.transform.position.y;
+
+        GiveMoney(multiplier * 0.5f + 10f);
+    }
+
+    public void GiveMoney(float amt)
+    {
+        moneyTotal += amt;
+        moneyTotal = (float)System.Math.Round( moneyTotal, 2, System.MidpointRounding.AwayFromZero);
+
+        MoneyChanged?.Invoke(moneyTotal);
+    }
+
+    public void TakeMoney(float amt)
+    {
+        moneyTotal -= amt;
+        MoneyChanged?.Invoke(moneyTotal);
+    }
+
+    public float GetScore()
+    {
+        return moneyTotal;
+    }
+
     public bool CanEat()
     {
         return currentStomach < maxStomach;
