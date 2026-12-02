@@ -1,0 +1,22 @@
+{
+  "name": "com.rtwarner.ditherdown-urp",
+  "version": "1.1.0",
+  "displayName": "DitherDown URP",
+  "description": "A dithering and quantization post processing effect for URP",
+  "unity": "6000.0",
+  "author": {
+    "name": "RTWarner",
+    "url": "https://rtwarner.itch.io",
+    "email": "rtwarner@gmail.com"
+  },
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.0.0"
+  },
+  "samples": [
+    {
+        "displayName": "Materials",
+        "description": "Contains sample materials",
+        "path": "Samples~/DitherDownMaterials"
+    }
+  ]
+}

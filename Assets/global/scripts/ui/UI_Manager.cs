@@ -45,10 +45,7 @@ public class UI_Manager : MonoBehaviour
 
     public void UpdateScoreBar(float currentScore)
     {
-        //scoreValue.text = currentScore.ToString() + ".00 $";
-
-        //Hamid Changes for Piggy bank
-        scoreValue.text = "$" + currentScore + ".00";
+        scoreValue.text = "$" + currentScore.ToString("F2");
     }
 
 

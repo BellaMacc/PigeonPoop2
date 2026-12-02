@@ -1,5 +1,4 @@
 using PlayerLocomotion;
-using UnityEditor.EditorTools;
 using UnityEngine;
 
 public class PoopMode : MonoBehaviour
