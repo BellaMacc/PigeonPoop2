@@ -8,7 +8,7 @@ public class npcMovement : MonoBehaviour
 {
     public bool moveX;
     public bool movePos;
-    public float speed = 0.5f;
+    public float speed;
     public int moveDirection = 0;
     Material ogMat;
     public Material poopMat;
