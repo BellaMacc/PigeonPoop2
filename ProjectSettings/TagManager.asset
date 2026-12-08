@@ -10,6 +10,8 @@ TagManager:
   - corner
   - food
   - wall
+  - car
+  - turn
   layers:
   - Default
   - TransparentFX
