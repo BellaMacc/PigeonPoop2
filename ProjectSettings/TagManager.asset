@@ -12,6 +12,7 @@ TagManager:
   - wall
   - car
   - turn
+  - carBody
   layers:
   - Default
   - TransparentFX
