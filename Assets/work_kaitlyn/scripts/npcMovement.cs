@@ -18,6 +18,8 @@ public class npcMovement : MonoBehaviour
     public poopCamTexture poopCam;
 
     public AudioSource sound;
+
+    public bool isFan;
  
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

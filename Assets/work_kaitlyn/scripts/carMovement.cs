@@ -59,48 +59,10 @@ public class carMovement : MonoBehaviour
         //set new position
         newCord.y = 0f;
         transform.position = newCord;
+        
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if(other.tag == "npc"|| other.tag == "car")
-        {
-            stop = true;
-        }
-        else if (other.tag == "wall")
-        {
-            newPos();
-            Debug.Log("hit wall");
-        }
-        else if (other.tag == "turn")
-        {
-            if(moveX==false && movePos == false)
-            {
-                return;
-            }
-            if (moveX)
-            {
-                moveX = false;
-                movePos = false;
-                transform.eulerAngles = new Vector3(0f, 90f, 0f);
-            }
-            else
-            {
-                moveX = true;
-                movePos = false;
-                transform.eulerAngles = new Vector3(0f, 0f, 0f);
-            }
-        }
-    }
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.tag == "npc" || other.tag == "car")
-        {
-            stop = false;
-        }
-    }
-
-    private void newPos()
+    public void newPos()
     {
         int childCount = startpos.transform.childCount;
 
@@ -113,19 +75,34 @@ public class carMovement : MonoBehaviour
             transform.position = randChild.position;
 
             //if on side road move negatively along x
-            if (randChild.transform.position.x > 300f )
-            {
-                moveX = true;
-                movePos = false;
-                transform.eulerAngles = new Vector3(0f, 0f, 0f);
-            }
-            //if on main road move positively along z
-            else
+            if (randChild.transform.position.z < -300f )
             {
                 moveX = false;
                 movePos = true;
                 transform.eulerAngles = new Vector3(0f, 90f, 0f);
             }
+            //if on main road move positively along z
+            else
+            {
+                moveX = true;
+                movePos = false;
+                transform.eulerAngles = new Vector3(0f, 0f, 0f);
+            }
+        }
+    }
+    public void turn()
+    {
+        if (moveX)
+        {
+            moveX = false;
+            movePos = false;
+            transform.eulerAngles = new Vector3(0f, -90f, 0f);
+        }
+        else
+        {
+            moveX = true;
+            movePos = false;
+            transform.eulerAngles = new Vector3(0f, 0f, 0f);
         }
     }
 }
