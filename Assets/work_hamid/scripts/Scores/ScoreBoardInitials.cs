@@ -43,7 +43,7 @@ public class ScoreBoardInitials : MonoBehaviour
         if (sm != null && sm.LatestRank >= 0 && initialsEntry != null)
         {
             initialsEntry.OnConfirmed += HandleInitialsConfirmed;
-            initialsEntry.Show();
+            initialsEntry.Show(sm.LatestRank);
         }
         else
         {
