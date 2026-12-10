@@ -20,6 +20,7 @@ public class npcMovement : MonoBehaviour
     public AudioSource sound;
 
     public bool isFan;
+    public bool isPark;
  
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -31,6 +32,10 @@ public class npcMovement : MonoBehaviour
     void Update()
     {
         if (stop == true)
+        {
+            return;
+        }
+        if (isPark)
         {
             return;
         }

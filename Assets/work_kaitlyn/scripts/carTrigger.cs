@@ -4,11 +4,10 @@ using UnityEngine.Rendering;
 public class carTrigger : MonoBehaviour
 {
     public carMovement car;
-    bool turnStarted;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        turnStarted = false;
+        
     }
 
     // Update is called once per frame
@@ -21,18 +20,11 @@ public class carTrigger : MonoBehaviour
     {
         if (other.tag == "npc" ||  other.tag == "carBody")
         {
-            if (turnStarted)
-            {
-                return;
-            }
             car.stop = true;
+            Invoke("failSafe", 7);
         }
         else if (other.tag == "car")
         {
-            if (turnStarted)
-            {
-                return;
-            }
             if (car.moveX)
             {
                 car.stop = true;
@@ -55,8 +47,7 @@ public class carTrigger : MonoBehaviour
             }
             else
             {
-                turnStarted = true;
-                Invoke("turn", 0.5f);
+                car.turn();
             }
         }
     }
@@ -68,9 +59,11 @@ public class carTrigger : MonoBehaviour
         }
     }
 
-    void turn()
+    private void failSafe()
     {
-        turnStarted = false;
-        car.turn();
+        if (car.stop)
+        {
+            car.stop = false;
+        }
     }
 }
