@@ -18,7 +18,12 @@ public class InitialsEntry : MonoBehaviour
     [Header("The whole initials panel (shown/hidden)")]
     [SerializeField] private GameObject panel;
 
+    [Header("Title text above the boxes (changes with the place they got)")]
+    [SerializeField] private TextMeshProUGUI promptText;
+
+
     [Header("The 2 letter texts, left to right")]
+
     [SerializeField] private TextMeshProUGUI[] letterTexts = new TextMeshProUGUI[2];
 
     [Header("Colours: selected box vs. the other box")]
@@ -45,8 +50,20 @@ public class InitialsEntry : MonoBehaviour
     }
 
     // Opens the picker with both boxes set to "A" and the left box selected.
-    public void Show()
+    // rank = which place they got: 0 = 1st, 1 = 2nd, 2 = 3rd
+    public void Show(int rank)
     {
+        // Title matches the place, so 2nd/3rd don't say "new high score"
+        if (promptText != null)
+        {
+            string title;
+            if (rank == 0) title = "NEW HIGH SCORE!";
+            else if (rank == 1) title = "YOU GOT 2ND PLACE!";
+            else title = "YOU GOT 3RD PLACE!";
+
+            promptText.text = title + "\nEnter your initials";
+        }
+        
         letterIndex[0] = 0;
         letterIndex[1] = 0;
         selectedSlot = 0;
@@ -154,6 +171,7 @@ public class InitialsEntry : MonoBehaviour
         }
     }
 
+// Idk
     // Turns a number 0..25 into a letter A..Z
     private char GetLetter(int slot)
     {

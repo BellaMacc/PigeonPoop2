@@ -1863,6 +1863,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InitialsEntry
   panel: {fileID: 1567357893}
+  promptText: {fileID: 385126366}
   letterTexts:
   - {fileID: 1854633629}
   - {fileID: 1649563771}
