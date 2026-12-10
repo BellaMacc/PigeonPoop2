@@ -36,27 +36,27 @@ public class GameController : MonoBehaviour
     }
 
 
-    private async void HandleDeath(BoundaryType type)
+    private  void HandleDeath(BoundaryType type)
     {
         PauseGame();
         // Wait X seconds
-        await Awaitable.WaitForSecondsAsync(deathDelay);
+        //await Awaitable.WaitForSecondsAsync(deathDelay);
 
         // Do something after the delay
         Debug.Log("Death sequence finished!");
 
-        GlobalGameEvents.Instance.SceneSwitchSceneRequest(GameScenes.MainMenu, GameScenes.Game);
+        //GlobalGameEvents.Instance.SceneSwitchSceneRequest(GameScenes.MainMenu, GameScenes.Game);
 
     }
 
-    public async void HandleEndGame()
+    public void HandleEndGame()
     {
         PauseGame();
 
         float score = gameData.GetScore();
         GlobalGameEvents.Instance.SaveFinalScore(score);
-        await Awaitable.WaitForSecondsAsync(1f);
+        //await Awaitable.WaitForSecondsAsync(1f);
 
-        GlobalGameEvents.Instance.SceneSwitchSceneRequest(GameScenes.Score, GameScenes.Game);
+        //GlobalGameEvents.Instance.SceneSwitchSceneRequest(GameScenes.Score, GameScenes.Game);
     }
 }

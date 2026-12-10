@@ -41,6 +41,8 @@ public class DeathScreen : MonoBehaviour
     [SerializeField] private float pictureTime = 3f; // how long the picture shows by itself
     [SerializeField] private float fadeTime = 0.5f;  // how long the darken/fade takes
 
+
+    bool hasDied = false;
     private void Awake()
     {
         // Hook up the buttons in code so nothing needs setting in the OnClick lists
@@ -52,19 +54,30 @@ public class DeathScreen : MonoBehaviour
 
     private void OnEnable()
     {
+        root.SetActive(false);
+        hasDied = false;
         GlobalGameEvents.OnDeathCall += HandleDeath;
     }
 
     private void OnDisable()
     {
+        root.SetActive(false);
         GlobalGameEvents.OnDeathCall -= HandleDeath;
     }
 
     // Called by the game when the pigeon dies, with the type of death
     private void HandleDeath(BoundaryType type)
     {
-        StopAllCoroutines(); // just in case two deaths fire at once
-        StartCoroutine(DeathSequence(type));
+        if ((!hasDied))
+        {
+            Debug.Log("being called");
+            root.SetActive(true);
+            StopAllCoroutines(); // just in case two deaths fire at once
+            StartCoroutine(DeathSequence(type));
+            hasDied=true;
+            GlobalGameEvents.OnDeathCall -= HandleDeath;
+        }
+       
     }
 
     private IEnumerator DeathSequence(BoundaryType type)
@@ -168,6 +181,7 @@ public class DeathScreen : MonoBehaviour
     // Restart: unload the game scene and load it fresh (Core handles the loading screen)
     private void TryAgain()
     {
+        Debug.Log("Calling try again");
         if (GlobalGameEvents.Instance == null) { Debug.LogWarning("Play from the Core scene."); return; }
         GlobalGameEvents.Instance.SceneSwitchSceneRequest(GameScenes.Game, GameScenes.Game);
     }
@@ -175,6 +189,7 @@ public class DeathScreen : MonoBehaviour
     // Back to the main menu (same call the game used to make automatically)
     private void GoToMainMenu()
     {
+        Debug.Log("Calling main menu");
         if (GlobalGameEvents.Instance == null) { Debug.LogWarning("Play from the Core scene."); return; }
         GlobalGameEvents.Instance.SceneSwitchSceneRequest(GameScenes.MainMenu, GameScenes.Game);
     }
