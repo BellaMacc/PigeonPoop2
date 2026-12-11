@@ -11,7 +11,7 @@ public class BasicFoodObject : MonoBehaviour
     [SerializeField] private float groundOffset = 0.1f;
     [SerializeField] private LayerMask groundLayers = ~0;
 
-    private void Start()
+    private void OnEnable ()
     {
         PlaceOnGround();
     }

@@ -44,18 +44,19 @@ public class npcMovement : MonoBehaviour
             return;
         }
 
+        float movementSpeed = speed * Time.deltaTime;
         //if moving z
         if (moveX == false)
         {
             //moving neg
             if (movePos == false)
             {
-                newCord.z -= speed;
+                newCord.z -= movementSpeed;
             }
             //moving pos
             else
             {
-                newCord.z += speed;
+                newCord.z += movementSpeed;
             }
         }
         //if moving x
@@ -64,12 +65,12 @@ public class npcMovement : MonoBehaviour
             //moving neg
             if (movePos == false)
             {
-                newCord.x -= speed;
+                newCord.x -= movementSpeed;
             }
             //moving pos
             else
             {
-                newCord.x += speed;
+                newCord.x += movementSpeed;
             }
         }
         //set new position

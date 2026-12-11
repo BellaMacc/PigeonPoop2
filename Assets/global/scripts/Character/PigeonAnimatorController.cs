@@ -20,12 +20,12 @@ public class PigeonAnimatorController : MonoBehaviour
     {
         if (moveState == PlayerMovementState.Walking)
         {
-            Debug.Log("Walking animation");
+            //Debug.Log("Walking animation");
             SetGrounded(true);
         }
         if (moveState == PlayerMovementState.Flying)
         {
-            Debug.Log("Flying animation");
+            //Debug.Log("Flying animation");
             SetGrounded(false);
         }
     }
@@ -39,7 +39,7 @@ public class PigeonAnimatorController : MonoBehaviour
 
     {
 
-        Debug.Log("Animation Flap");
+       // Debug.Log("Animation Flap");
         animator.SetTrigger("FlapCalled");
     }
 

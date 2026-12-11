@@ -27,6 +27,7 @@ public class carMovement : MonoBehaviour
         }
 
         Vector3 newCord = transform.position;
+        float movementSpeed = speed * Time.deltaTime;
 
         //if moving z
         if (moveX == false)
@@ -34,12 +35,12 @@ public class carMovement : MonoBehaviour
             //moving neg
             if (movePos == false)
             {
-                newCord.z -= speed;
+                newCord.z -= movementSpeed;
             }
             //moving pos
             else
             {
-                newCord.z += speed;
+                newCord.z += movementSpeed;
             }
         }
         //if moving x
@@ -48,12 +49,12 @@ public class carMovement : MonoBehaviour
             //moving neg
             if (movePos == false)
             {
-                newCord.x -= speed;
+                newCord.x -= movementSpeed;
             }
             //moving pos
             else
             {
-                newCord.x += speed;
+                newCord.x += movementSpeed;
             }
         }
         //set new position

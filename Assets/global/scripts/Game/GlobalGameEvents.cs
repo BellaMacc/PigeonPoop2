@@ -13,6 +13,9 @@ public class GlobalGameEvents : MonoBehaviour
 
     public static event Action<float> OnSaveFinalScore;
 
+
+    bool hasDied = false;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -23,21 +26,37 @@ public class GlobalGameEvents : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+        hasDied = false;
     }
 
     public void SendSceneRequest(GameScenes gameScenes)
     {
+        if (gameScenes == GameScenes.Game)
+        {
+            hasDied = false;
+        }
         RequestSceneChange?.Invoke(gameScenes);
     }
 
     public void SceneSwitchSceneRequest(GameScenes newScene, GameScenes oldScene)
     {
+        if (newScene == GameScenes.Game)
+        {
+            hasDied = false;
+        }
         RequestSceneSwitch?.Invoke(newScene, oldScene);
+
+        
     }
 
     public void AnnounceDeath(BoundaryType deathType)
     {
-        OnDeathCall?.Invoke(deathType); 
+        if (!hasDied)
+        {
+            hasDied = true;
+            OnDeathCall?.Invoke(deathType);
+        }
+       
     }
 
     public void SaveFinalScore(float score)

@@ -50,7 +50,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FloatingCollectible
   floatHeight: 1
   floatSpeed: 2
-  startingY: 0.5
+  startingY: 0.7
   rotationSpeed: 90
 --- !u!54 &8799626738437108498
 Rigidbody:
@@ -117,8 +117,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1.2771547, y: 0.9999999, z: 2.461631}
+  m_Center: {x: -0.033678476, y: -3.7114909e-16, z: -0.15434292}
 --- !u!1 &5027821452987931205
 GameObject:
   m_ObjectHideFlags: 0
