@@ -49,14 +49,14 @@ public class GameController : MonoBehaviour
 
     }
 
-    public void HandleEndGame()
+    public async void HandleEndGame()
     {
         PauseGame();
 
         float score = gameData.GetScore();
         GlobalGameEvents.Instance.SaveFinalScore(score);
-        //await Awaitable.WaitForSecondsAsync(1f);
+        await Awaitable.WaitForSecondsAsync(1f);
 
-        //GlobalGameEvents.Instance.SceneSwitchSceneRequest(GameScenes.Score, GameScenes.Game);
+        GlobalGameEvents.Instance.SceneSwitchSceneRequest(GameScenes.Score, GameScenes.Game);
     }
 }
