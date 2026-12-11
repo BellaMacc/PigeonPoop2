@@ -116,7 +116,7 @@ public class PlayerMovement : MonoBehaviour
         //check if already flying if not set mode the flying
         if (!stateManager.IsFlying())
             stateManager.SetState(PlayerMovementState.Flying);
-
+        SoundFXManager.PlaySound(SoundType.FLAP);
         flightMovement.HandleFlap();
     }
     public void HandleNoseDive()
