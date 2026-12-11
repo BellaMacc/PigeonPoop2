@@ -20,7 +20,7 @@ public class GameController : MonoBehaviour
         cameraManager.EnableInput(true);
         playerMovement.EnableMovement(true);
         gameTimer.StartTimer();
-        MusicManager.Instance.PlayTrack(0);
+       //MusicManager.Instance.PlayTrack(0);
     }
 
     public void PauseGame()
@@ -65,14 +65,14 @@ public class GameController : MonoBehaviour
         VideoType videoType = VideoType.CHUD;
         float score = gameData.GetScore();
 
-        if(score <= 100)
+        if(score <= 300)
         {
             videoType = VideoType.CHUD;
         }
-        else if(score <= 500){
+        else if(score <= 1000){
             videoType = VideoType.UNC;
         }
-        else if (score <= 1000)
+        else if (score <= 3000)
         {
             videoType = VideoType.BESTIE;
         }

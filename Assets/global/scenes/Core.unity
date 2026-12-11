@@ -583,7 +583,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CoreGameController
   sceneLoader: {fileID: 740915413}
   loadingScreen: {fileID: 1912312299}
-  initOnAwake: 0
+  initOnAwake: 1
 --- !u!114 &749677838
 MonoBehaviour:
   m_ObjectHideFlags: 0
