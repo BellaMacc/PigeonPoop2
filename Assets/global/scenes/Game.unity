@@ -55010,8 +55010,8 @@ MonoBehaviour:
   root: {fileID: 1939360043}
   artImage: {fileID: 767940147}
   waterArt: {fileID: 21300000, guid: adeac14ffcdac0b4ab2c6e5b4d27e279, type: 3}
-  skyArt: {fileID: 21300000, guid: 7b7dea1be02e9d345918bf4ad3603342, type: 3}
-  cityArt: {fileID: 21300000, guid: be02a97e856cba044b75a8ecb2895fce, type: 3}
+  skyArt: {fileID: 21300000, guid: 59f83b5b27fbc6d4cbb66d00011df45b, type: 3}
+  cityArt: {fileID: 21300000, guid: f483733fad6e9ac42a8e34d6f2f6d715, type: 3}
   constructionArt: {fileID: 21300000, guid: 7b7dea1be02e9d345918bf4ad3603342, type: 3}
   trainArt: {fileID: 21300000, guid: be02a97e856cba044b75a8ecb2895fce, type: 3}
   darkOverlay: {fileID: 1476173009}
